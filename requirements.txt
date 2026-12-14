@@ -1,0 +1,2 @@
+# Optional distributed execution (requires compatible Java installation).
+pyspark==3.5.3
