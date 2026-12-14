@@ -2,7 +2,7 @@
 
 **Turn fragmented industrial sales data into a commercial decision model.**
 
-A portfolio prototype of an industrial B2B client deployment. Synthetic ERP invoices, CRM opportunities and market research are reconciled into a unified account-product model for sales opportunity prioritisation. No affiliation with STRATOS or Palantir, no actual customer data, no production deployment.
+A portfolio prototype of an industrial B2B client deployment. Synthetic ERP invoices, CRM opportunities and market research are reconciled into a unified account-product model for sales opportunity prioritisation.
 
 ## Business case
 
