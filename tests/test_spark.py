@@ -1,3 +1,4 @@
+import json
 import os
 import tempfile
 import unittest
@@ -12,3 +13,10 @@ class SparkParity(unittest.TestCase):
             key=lambda x:(x['account_id'],x['product'])
             self.assertEqual(sorted(a['rows'],key=key),sorted(b['rows'],key=key))
             self.assertEqual(a['audit'],b['audit']); self.assertEqual(a['rejects'],b['rejects'])
+            for result, folder in [(a, 'sqlite'), (b, 'spark')]:
+                self.assertEqual(json.loads((p/folder/'snapshot.json').read_text()), result)
+                for row in result['rows']:
+                    self.assertIs(type(row['penetration_pct']), float)
+                    for field, value in row.items():
+                        if field.endswith('_cents'):
+                            self.assertIs(type(value), int)
