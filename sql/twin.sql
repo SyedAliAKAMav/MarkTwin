@@ -19,5 +19,6 @@ WITH revenue AS (
     FROM base
 )
 SELECT *, CASE WHEN whitespace_cents > weighted_pipeline_cents THEN whitespace_cents-weighted_pipeline_cents ELSE 0 END AS uncovered_cents,
-       ROUND(100.0 * revenue_cents / potential_cents, 1) AS penetration_pct
+       -- Use the same floating-point percentage type in both engines; currency remains integer cents.
+       CAST(ROUND(CAST(100 AS DOUBLE) * revenue_cents / potential_cents, 1) AS DOUBLE) AS penetration_pct
 FROM gaps
